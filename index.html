@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="origin">
+<title>一分钟讲黑洞 · 60 秒中文科普短片</title>
+<style>
+:root{--bg:#05070d;--ink:#eef4ff;--muted:#93a1b8;--line:rgba(159,198,255,.16);--accent:#8fc7ff;--warm:#ffb15c}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(1100px 620px at 78% -8%,rgba(48,92,178,.26),transparent 62%),radial-gradient(900px 560px at 4% 18%,rgba(255,142,64,.10),transparent 60%),radial-gradient(1000px 700px at 50% 110%,rgba(30,60,120,.18),transparent 65%),var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;background-image:radial-gradient(1px 1px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 28% 72%,#cfe4ff,transparent),radial-gradient(1.2px 1.2px at 46% 28%,#fff,transparent),radial-gradient(1px 1px at 63% 12%,#ffe4c4,transparent),radial-gradient(1px 1px at 79% 54%,#fff,transparent),radial-gradient(1.2px 1.2px at 91% 26%,#d6e9ff,transparent),radial-gradient(1px 1px at 8% 88%,#fff,transparent),radial-gradient(1px 1px at 55% 84%,#fff,transparent),radial-gradient(1px 1px at 36% 48%,#ffd9b0,transparent);background-size:520px 520px}
+.wrap{position:relative;z-index:1;width:min(1120px,100%);margin:0 auto;padding:30px 24px 56px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:26px}
+.brand{display:flex;align-items:center;gap:11px;font-size:13px;letter-spacing:.18em;color:#b9c7db;text-transform:uppercase}
+.brand i{width:22px;height:22px;border-radius:50%;display:inline-block;position:relative;background:#06080e;box-shadow:0 0 0 1px rgba(255,177,92,.8),0 0 16px rgba(255,150,60,.45)}
+.brand i::after{content:"";position:absolute;inset:-4px -8px;border:1px solid rgba(255,177,92,.55);border-radius:50%;transform:rotate(-18deg)}
+.badge{font-size:12px;color:#c9d7ec;border:1px solid var(--line);padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.03);white-space:nowrap}
+.hero{margin:10px 0 26px}
+.kicker{margin:0 0 10px;color:var(--accent);font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+h1{margin:0;font-size:clamp(38px,6vw,68px);line-height:1.08;letter-spacing:-.02em;font-weight:800;background:linear-gradient(100deg,#fff 25%,#cfe6ff 62%,#ffcf9a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:14px 0 0;color:#b7c5d9;font-size:clamp(15px,1.6vw,18px);max-width:760px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{font-size:12.5px;color:#c8d6ea;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.chip b{color:#fff;font-weight:600}
+.player{position:relative;border-radius:20px;overflow:hidden;background:#000;border:1px solid rgba(160,200,255,.2);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 90px rgba(54,106,200,.14);aspect-ratio:16/9}
+.player video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:linear-gradient(180deg,rgba(3,6,12,.08),rgba(3,6,12,.46));transition:opacity .25s ease;pointer-events:none}
+.overlay.hidden{opacity:0;visibility:hidden}
+.playbtn{pointer-events:auto;cursor:pointer;width:92px;height:92px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(8,14,26,.55);color:#fff;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px);box-shadow:0 12px 40px rgba(0,0,0,.45),0 0 42px rgba(143,199,255,.28);transition:transform .2s ease,background .2s ease}
+.playbtn:hover{transform:scale(1.06);background:rgba(16,30,56,.72)}
+.playbtn svg{width:30px;height:30px;margin-left:6px;fill:#fff}
+.overlay small{font-size:13px;color:rgba(255,255,255,.82);letter-spacing:.08em;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.corner{position:absolute;right:16px;top:14px;font-size:11.5px;letter-spacing:.14em;color:#e7f1ff;background:rgba(6,10,18,.55);border:1px solid rgba(255,255,255,.18);padding:3px 9px;border-radius:999px;backdrop-filter:blur(6px);pointer-events:none}
+.under{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-top:18px;flex-wrap:wrap}
+.note{margin:0;color:#96a6bd;font-size:13.5px;max-width:640px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:13.5px;font-weight:600;padding:9px 16px;border-radius:10px;border:1px solid rgba(143,199,255,.32);color:#eaf4ff;background:rgba(143,199,255,.1);transition:background .2s ease,border-color .2s ease}
+.btn:hover{background:rgba(143,199,255,.2);border-color:rgba(143,199,255,.55)}
+.btn.primary{background:linear-gradient(135deg,#dfefff,#9bcaff);color:#081222;border-color:transparent}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent;color:#c8d6ea}
+section.chapters{margin-top:44px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+.sec-head h2{margin:0;font-size:20px;letter-spacing:.01em}
+.sec-head span{font-size:12.5px;color:#7f8fa7;letter-spacing:.08em}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.chapter{appearance:none;text-align:left;cursor:pointer;font:inherit;color:#dfe9f8;background:rgba(255,255,255,.032);border:1px solid rgba(159,198,255,.13);border-radius:13px;padding:12px 13px;transition:border-color .18s ease,background .18s ease,transform .18s ease}
+.chapter:hover{background:rgba(143,199,255,.08);border-color:rgba(143,199,255,.35);transform:translateY(-1px)}
+.chapter .t{display:block;font-size:11.5px;letter-spacing:.08em;color:#7890ae;font-variant-numeric:tabular-nums}
+.chapter .n{display:block;margin-top:3px;font-size:14.5px;font-weight:600;color:#e8f1ff}
+.chapter.active{border-color:rgba(255,177,92,.55);background:linear-gradient(135deg,rgba(255,177,92,.13),rgba(143,199,255,.06))}
+.chapter.active .t{color:#ffc783}
+footer{margin-top:36px;padding-top:18px;border-top:1px solid rgba(159,198,255,.12);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#73839b;font-size:12px}
+footer a{color:#a9c9ef;text-decoration:none;border-bottom:1px solid rgba(169,201,239,.3)}
+footer a:hover{color:#e6f2ff}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:22px 16px 40px}.playbtn{width:74px;height:74px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+<div class="wrap">
+  <div class="topbar"><div class="brand"><i aria-hidden="true"></i>代码生视频 · 第 01 期</div><div class="badge">60 秒科普 · 中文配音</div></div>
+  <header class="hero">
+    <p class="kicker">Black Hole / 一分钟讲黑洞</p>
+    <h1>一分钟讲黑洞</h1>
+    <p class="sub">光为什么逃不出去？黑洞怎么诞生？它自己并不发光，我们看见的又是什么？60 秒，读懂一片极端时空。</p>
+    <div class="chips"><span class="chip"><b>60.0</b> 秒</span><span class="chip"><b>1920×1080</b> · 16:9</span><span class="chip"><b>30</b> fps</span><span class="chip">中文男声旁白</span><span class="chip">白色字幕 · 烧录成片</span><span class="chip">配乐 + 转场音效</span></div>
+  </header>
+  <div class="player" id="player">
+    <video id="film" controls preload="metadata" playsinline poster="https://qu.ax/x/4HlUo.jpg">
+      <source src="https://qu.ax/x/xHlfn.mp4" type="video/mp4">
+      你的浏览器不支持 HTML5 视频，请直接打开：<a href="https://qu.ax/xHlfn">下载成片</a>
+    </video>
+    <div class="corner">01:00 · 1080P</div>
+    <div class="overlay" id="overlay"><button class="playbtn" id="playBtn" type="button" aria-label="播放成片"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.6-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/></svg></button><small id="overlayText">播放成片 · 01:00</small></div>
+  </div>
+  <div class="under">
+    <p class="note">白色字幕已随画面烧录在成片中，按旁白逐词时间戳排布。点击下方分段可跳到对应章节。</p>
+    <div class="actions"><a class="btn primary" href="https://qu.ax/xHlfn" target="_blank" rel="noopener">下载 MP4</a><a class="btn ghost" href="https://qu.ax/x/xHlfn.mp4" target="_blank" rel="noopener">单独打开视频</a></div>
+  </div>
+  <section class="chapters">
+    <div class="sec-head"><h2>七段，看完一只黑洞</h2><span>点击跳转播放</span></div>
+    <div class="grid">
+      <button class="chapter" type="button" data-start="0" data-end="8.392"><span class="t">00:00 – 00:08</span><span class="n">01 黑洞登场</span></button>
+      <button class="chapter" type="button" data-start="8.392" data-end="18.08"><span class="t">00:08 – 00:18</span><span class="n">02 极端时空</span></button>
+      <button class="chapter" type="button" data-start="18.08" data-end="26.856"><span class="t">00:18 – 00:27</span><span class="n">03 事件视界</span></button>
+      <button class="chapter" type="button" data-start="26.856" data-end="35.632"><span class="t">00:27 – 00:36</span><span class="n">04 黑洞诞生</span></button>
+      <button class="chapter" type="button" data-start="35.632" data-end="44.672"><span class="t">00:36 – 00:45</span><span class="n">05 吸积盘</span></button>
+      <button class="chapter" type="button" data-start="44.672" data-end="50.832"><span class="t">00:45 – 00:51</span><span class="n">06 看见的是光</span></button>
+      <button class="chapter" type="button" data-start="50.832" data-end="60"><span class="t">00:51 – 01:00</span><span class="n">07 银河系中心</span></button>
+    </div>
+  </section>
+  <footer><span>60 秒中文科普短片 · 1920×1080</span><span>画面均为代码绘制示意，不是望远镜实拍 · 资料核对：NASA Science / NASA JPL / EHT · <a href="https://github.com/mi20261217ya/mi20261217ya.github.io/blob/main/CREDITS.md" target="_blank" rel="noopener">制作说明与来源</a></span></footer>
+</div>
+<script>
+(function(){
+  var v=document.getElementById('film'),overlay=document.getElementById('overlay'),playBtn=document.getElementById('playBtn'),overlayText=document.getElementById('overlayText');
+  var cards=Array.prototype.slice.call(document.querySelectorAll('.chapter'));
+  function start(){ if(v.ended||v.currentTime>=v.duration-.08){v.currentTime=0;} var p=v.play(); if(p&&p.catch){p.catch(function(){});} }
+  playBtn.addEventListener('click',start);
+  v.addEventListener('play',function(){overlay.classList.add('hidden');});
+  v.addEventListener('ended',function(){overlay.classList.remove('hidden');overlayText.textContent='重新播放 · 01:00';});
+  cards.forEach(function(card){card.addEventListener('click',function(){var t=parseFloat(card.dataset.start)||0;v.currentTime=t<.05?0:t+.04;start();document.getElementById('player').scrollIntoView({behavior:'smooth',block:'center'});});});
+  function sync(){var t=v.currentTime||0;cards.forEach(function(card){var a=parseFloat(card.dataset.start),b=parseFloat(card.dataset.end),on=t>=a&&t<b;card.classList.toggle('active',on);card.setAttribute('aria-current',on?'true':'false');});}
+  v.addEventListener('timeupdate',sync);v.addEventListener('seeked',sync);v.addEventListener('loadedmetadata',sync);
+})();
+</script>
+</body>
+</html>
